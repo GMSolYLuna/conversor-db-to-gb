@@ -34,6 +34,12 @@
     <Reference Include="ImgTools">
       <HintPath>..\..\OpenBound-dev-2\OpenBound-dev-2\OpenBound Asset Tools\DLL\ImgTools.dll</HintPath>
     </Reference>
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.12.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json.Bson, Version=1.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.Bson.1.0.2\lib\net45\Newtonsoft.Json.Bson.dll</HintPath>
+    </Reference>
     <Reference Include="NReco.PivotData">
       <HintPath>..\packages\NReco.PivotData.1.4.1\lib\net45\NReco.PivotData.dll</HintPath>
       <Private>True</Private>

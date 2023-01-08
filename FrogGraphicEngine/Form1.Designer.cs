@@ -103,6 +103,13 @@
             this.panel4 = new System.Windows.Forms.Panel();
             this.lstFrames = new System.Windows.Forms.ListBox();
             this.label8 = new System.Windows.Forms.Label();
+            this.btnExportImported = new System.Windows.Forms.Button();
+            this.label36 = new System.Windows.Forms.Label();
+            this.label37 = new System.Windows.Forms.Label();
+            this.label38 = new System.Windows.Forms.Label();
+            this.label39 = new System.Windows.Forms.Label();
+            this.label40 = new System.Windows.Forms.Label();
+            this.filenameAvatar = new System.Windows.Forms.Label();
             this.pProcess1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picturePositionedSecond)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picturePositionedFirst)).BeginInit();
@@ -283,7 +290,7 @@
             this.label3.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.Location = new System.Drawing.Point(363, 43);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(40, 15);
+            this.label3.Size = new System.Drawing.Size(41, 15);
             this.label3.TabIndex = 6;
             this.label3.Text = "Figure";
             // 
@@ -293,7 +300,7 @@
             this.label4.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.Location = new System.Drawing.Point(28, 45);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(63, 15);
+            this.label4.Size = new System.Drawing.Size(65, 15);
             this.label4.TabIndex = 7;
             this.label4.Text = "Positioned";
             // 
@@ -323,7 +330,7 @@
             this.label35.ForeColor = System.Drawing.SystemColors.AppWorkspace;
             this.label35.Location = new System.Drawing.Point(11, 62);
             this.label35.Name = "label35";
-            this.label35.Size = new System.Drawing.Size(31, 15);
+            this.label35.Size = new System.Drawing.Size(32, 15);
             this.label35.TabIndex = 16;
             this.label35.Text = "Path";
             // 
@@ -345,7 +352,7 @@
             this.label5.ForeColor = System.Drawing.SystemColors.AppWorkspace;
             this.label5.Location = new System.Drawing.Point(11, 9);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(29, 15);
+            this.label5.Size = new System.Drawing.Size(30, 15);
             this.label5.TabIndex = 12;
             this.label5.Text = "IMG";
             // 
@@ -355,7 +362,7 @@
             this.label6.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label6.Location = new System.Drawing.Point(28, 404);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(43, 15);
+            this.label6.Size = new System.Drawing.Size(44, 15);
             this.label6.TabIndex = 11;
             this.label6.Text = "Import";
             // 
@@ -365,7 +372,7 @@
             this.label9.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label9.Location = new System.Drawing.Point(363, 404);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(53, 15);
+            this.label9.Size = new System.Drawing.Size(57, 15);
             this.label9.TabIndex = 12;
             this.label9.Text = "Graphics";
             // 
@@ -547,7 +554,7 @@
             this.label12.ForeColor = System.Drawing.SystemColors.AppWorkspace;
             this.label12.Location = new System.Drawing.Point(23, 109);
             this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(87, 15);
+            this.label12.Size = new System.Drawing.Size(91, 15);
             this.label12.TabIndex = 17;
             this.label12.Text = "Second graphic";
             // 
@@ -558,7 +565,7 @@
             this.label11.ForeColor = System.Drawing.SystemColors.AppWorkspace;
             this.label11.Location = new System.Drawing.Point(23, 9);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(72, 15);
+            this.label11.Size = new System.Drawing.Size(77, 15);
             this.label11.TabIndex = 16;
             this.label11.Text = "First graphic";
             // 
@@ -660,7 +667,7 @@
             this.label27.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label27.Location = new System.Drawing.Point(177, 65);
             this.label27.Name = "label27";
-            this.label27.Size = new System.Drawing.Size(73, 15);
+            this.label27.Size = new System.Drawing.Size(74, 15);
             this.label27.TabIndex = 36;
             this.label27.Text = "heigth down";
             // 
@@ -670,7 +677,7 @@
             this.label28.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label28.Location = new System.Drawing.Point(177, 39);
             this.label28.Name = "label28";
-            this.label28.Size = new System.Drawing.Size(57, 15);
+            this.label28.Size = new System.Drawing.Size(58, 15);
             this.label28.TabIndex = 35;
             this.label28.Text = "heigth up";
             // 
@@ -680,7 +687,7 @@
             this.label26.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label26.Location = new System.Drawing.Point(21, 65);
             this.label26.Name = "label26";
-            this.label26.Size = new System.Drawing.Size(65, 15);
+            this.label26.Size = new System.Drawing.Size(67, 15);
             this.label26.TabIndex = 34;
             this.label26.Text = "width right";
             // 
@@ -690,7 +697,7 @@
             this.label25.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label25.Location = new System.Drawing.Point(29, 38);
             this.label25.Name = "label25";
-            this.label25.Size = new System.Drawing.Size(57, 15);
+            this.label25.Size = new System.Drawing.Size(59, 15);
             this.label25.TabIndex = 33;
             this.label25.Text = "width left";
             // 
@@ -781,7 +788,7 @@
             this.label16.ForeColor = System.Drawing.SystemColors.AppWorkspace;
             this.label16.Location = new System.Drawing.Point(237, 142);
             this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(91, 15);
+            this.label16.Size = new System.Drawing.Size(95, 15);
             this.label16.TabIndex = 21;
             this.label16.Text = "Real Rider(tank)";
             // 
@@ -792,7 +799,7 @@
             this.label15.ForeColor = System.Drawing.SystemColors.AppWorkspace;
             this.label15.Location = new System.Drawing.Point(14, 142);
             this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(35, 15);
+            this.label15.Size = new System.Drawing.Size(36, 15);
             this.label15.TabIndex = 20;
             this.label15.Text = "Point";
             // 
@@ -803,7 +810,7 @@
             this.label14.ForeColor = System.Drawing.SystemColors.AppWorkspace;
             this.label14.Location = new System.Drawing.Point(14, 90);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(54, 15);
+            this.label14.Size = new System.Drawing.Size(59, 15);
             this.label14.TabIndex = 19;
             this.label14.Text = "Final size";
             // 
@@ -814,7 +821,7 @@
             this.label13.ForeColor = System.Drawing.SystemColors.AppWorkspace;
             this.label13.Location = new System.Drawing.Point(14, 9);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(82, 15);
+            this.label13.Size = new System.Drawing.Size(86, 15);
             this.label13.TabIndex = 18;
             this.label13.Text = "Maximum size";
             // 
@@ -834,7 +841,7 @@
             this.label7.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label7.Location = new System.Drawing.Point(192, 404);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(45, 15);
+            this.label7.Size = new System.Drawing.Size(47, 15);
             this.label7.TabIndex = 16;
             this.label7.Text = "Frames";
             // 
@@ -864,16 +871,90 @@
             this.label8.ForeColor = System.Drawing.SystemColors.AppWorkspace;
             this.label8.Location = new System.Drawing.Point(11, 18);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(37, 15);
+            this.label8.Size = new System.Drawing.Size(39, 15);
             this.label8.TabIndex = 12;
             this.label8.Text = "Select";
+            // 
+            // btnExportImported
+            // 
+            this.btnExportImported.Location = new System.Drawing.Point(31, 548);
+            this.btnExportImported.Name = "btnExportImported";
+            this.btnExportImported.Size = new System.Drawing.Size(148, 23);
+            this.btnExportImported.TabIndex = 17;
+            this.btnExportImported.Text = "Export";
+            this.btnExportImported.UseVisualStyleBackColor = true;
+            this.btnExportImported.Click += new System.EventHandler(this.btnExportImported_Click);
+            // 
+            // label36
+            // 
+            this.label36.AutoSize = true;
+            this.label36.Location = new System.Drawing.Point(39, 556);
+            this.label36.Name = "label36";
+            this.label36.Size = new System.Drawing.Size(0, 13);
+            this.label36.TabIndex = 18;
+            // 
+            // label37
+            // 
+            this.label37.AutoSize = true;
+            this.label37.ForeColor = System.Drawing.Color.Red;
+            this.label37.Location = new System.Drawing.Point(1021, 207);
+            this.label37.Name = "label37";
+            this.label37.Size = new System.Drawing.Size(18, 13);
+            this.label37.TabIndex = 19;
+            this.label37.Text = "+x";
+            this.label37.Click += new System.EventHandler(this.label37_Click);
+            // 
+            // label38
+            // 
+            this.label38.AutoSize = true;
+            this.label38.ForeColor = System.Drawing.Color.Red;
+            this.label38.Location = new System.Drawing.Point(682, 207);
+            this.label38.Name = "label38";
+            this.label38.Size = new System.Drawing.Size(15, 13);
+            this.label38.TabIndex = 20;
+            this.label38.Text = "-x";
+            // 
+            // label39
+            // 
+            this.label39.AutoSize = true;
+            this.label39.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
+            this.label39.Location = new System.Drawing.Point(851, 376);
+            this.label39.Name = "label39";
+            this.label39.Size = new System.Drawing.Size(15, 13);
+            this.label39.TabIndex = 21;
+            this.label39.Text = "-y";
+            // 
+            // label40
+            // 
+            this.label40.AutoSize = true;
+            this.label40.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
+            this.label40.Location = new System.Drawing.Point(851, 43);
+            this.label40.Name = "label40";
+            this.label40.Size = new System.Drawing.Size(18, 13);
+            this.label40.TabIndex = 22;
+            this.label40.Text = "+y";
+            // 
+            // filenameAvatar
+            // 
+            this.filenameAvatar.AutoSize = true;
+            this.filenameAvatar.Location = new System.Drawing.Point(974, 9);
+            this.filenameAvatar.Name = "filenameAvatar";
+            this.filenameAvatar.Size = new System.Drawing.Size(0, 13);
+            this.filenameAvatar.TabIndex = 23;
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(239)))), ((int)(((byte)(242)))));
-            this.ClientSize = new System.Drawing.Size(1050, 638);
+            this.ClientSize = new System.Drawing.Size(1050, 746);
+            this.Controls.Add(this.filenameAvatar);
+            this.Controls.Add(this.label40);
+            this.Controls.Add(this.label39);
+            this.Controls.Add(this.label38);
+            this.Controls.Add(this.label37);
+            this.Controls.Add(this.label36);
+            this.Controls.Add(this.btnExportImported);
             this.Controls.Add(this.panel4);
             this.Controls.Add(this.label7);
             this.Controls.Add(this.panel3);
@@ -892,7 +973,7 @@
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Name = "Form1";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "FrogGraphicEngine";
+            this.Text = "Graphic Avatar Conversor - Developed By lnferno";
             this.Load += new System.EventHandler(this.Form1_Load);
             this.pProcess1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.picturePositionedSecond)).EndInit();
@@ -989,6 +1070,13 @@
         private System.Windows.Forms.Label label25;
         private System.Windows.Forms.TextBox txtPathFile;
         private System.Windows.Forms.Label label35;
+        private System.Windows.Forms.Button btnExportImported;
+        private System.Windows.Forms.Label label36;
+        private System.Windows.Forms.Label label37;
+        private System.Windows.Forms.Label label38;
+        private System.Windows.Forms.Label label39;
+        private System.Windows.Forms.Label label40;
+        private System.Windows.Forms.Label filenameAvatar;
     }
 }
 

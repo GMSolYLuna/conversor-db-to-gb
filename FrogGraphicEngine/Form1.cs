@@ -6,10 +6,15 @@ using System.Windows.Forms;
 using Openbound;
 using EntityLayer;
 using EntityBusiness;
+using Newtonsoft;
+using System.Text;
+using System.Drawing.Imaging;
+
 namespace FrogGraphicEngine
 {
     public partial class Form1 : Form
     {
+        public static string filename = "";
         private List<ImportedImage> importedImagesNormal;
         private List<ImportedImage> importedImagesL;
         public Form1()
@@ -83,6 +88,8 @@ namespace FrogGraphicEngine
                 txtPathFile.Text = path;
 
                 importedImagesNormal = IMGCracker.ExportIMGData(path);
+
+                filenameAvatar.Text = Path.GetFileName(path).Replace(".img", "");
 
                 string pathL = pathNormalToL(path);
                 if (VerifyImageL(pathL))
@@ -171,10 +178,6 @@ namespace FrogGraphicEngine
             {
                 SetImageFigure(importedImageNormal, importedImageNormal);
             }
-            
-
-            
-            
         }
         
         private Size calculateSize(int wl, int wr, int hu, int hd)
@@ -360,6 +363,134 @@ namespace FrogGraphicEngine
         private void Form1_Load(object sender, EventArgs e)
         {
 
+        }
+
+        private void label37_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnExportImported_Click(object sender, EventArgs e)
+        {
+            int limit = this.importedImagesNormal.Count;
+
+            btnExportImported.Enabled = false;
+
+            List<ItemMerged> items = new List<ItemMerged>();
+
+            for(int i = 0; i < limit; i++)
+            {
+                int index = i;
+
+                ImportedImage importedImageNormal = importedImagesNormal[index];
+
+                ItemMerged itemMerged;
+
+                if (index <= (importedImagesL.Count - 1))
+                {
+                    ImportedImage importedImageL = importedImagesL[index];
+                    itemMerged = exportImageMerged(importedImageNormal, importedImageL);
+
+                }
+                else
+                {
+                    itemMerged = exportImageMerged(importedImageNormal, importedImageNormal);
+                }
+
+                items.Add(itemMerged);
+            }
+
+            List<int[]> animation = new List<int[]>();
+
+            int maxW = 0;
+            int maxH = 0;
+
+            foreach(ItemMerged item in items)
+            {
+                animation.Add(item.data);
+                maxW += item.data[0] + 1;
+                maxH = item.data[1] > maxH ? item.data[1] : maxH;
+            }
+
+            Bitmap finalImage = new Bitmap(maxW, maxH);
+
+            int pointerW = 0;
+
+            foreach(ItemMerged item in items)
+            {
+                Graphics g = Graphics.FromImage(finalImage);
+                g.DrawImage(item.merged.Image, new Point(pointerW, 0));
+                pointerW += item.merged.Image.Width + 1;
+            }
+
+            int width = Convert.ToInt32(finalImage.Width);
+            int height = Convert.ToInt32(finalImage.Height);
+
+            string baseDir = AppDomain.CurrentDomain.BaseDirectory + "Output";
+
+            string startupPath = System.IO.Directory.GetCurrentDirectory();
+
+            finalImage.Save(System.IO.Path.Combine(baseDir, filenameAvatar.Text + ".png"), ImageFormat.Png);
+
+            File.WriteAllText(System.IO.Path.Combine(baseDir, filenameAvatar.Text + ".json"), Newtonsoft.Json.JsonConvert.SerializeObject(animation));
+
+
+            btnExportImported.Enabled = true;
+        }
+
+        private ItemMerged exportImageMerged(ImportedImage importedImageNormal, ImportedImage importedImageL)
+        {
+            MergeEB mergeEB = new MergeEB();
+            MergeEL mergeEL = new MergeEL(importedImageNormal, importedImageL);
+            mergeEL = mergeEB.Blend(mergeEL, 0);
+
+            // calculate maximum of width left and right 
+            int WL = calculateWL(importedImageNormal, importedImageL);
+            int WR = calculateWR(importedImageNormal, importedImageL);
+            
+            // calculate maximum of height up and down
+            int HU = calculateHU(importedImageNormal, importedImageL);
+            int HD = calculateHD(importedImageNormal, importedImageL);
+
+            // calculate point of merge
+            Point pointMerge = CalculatePoint(PointZeroP2(), (WL * -1, HU * -1));
+
+            // size of merge
+            int w = WL + WR;
+            int h = HU + HD;
+
+            /// set text with values of merge generated!
+            /// rr generate
+            int rr1 = importedImageNormal.RiderOffset.Item1 + (WL + importedImageNormal.Pivot.Item1);
+            int rr2 = importedImageNormal.RiderOffset.Item2 + (HU + importedImageNormal.Pivot.Item2);
+
+
+            int FinalSizeW = WL + WR;
+            int FinalSizeH = HU + HD;
+            int MaxiumSizeWidthLeft = WL;
+            int MaxiumSizeHeightUp = HU;
+
+            // SetTextValueMergeMax(WL, WR, HU, HD, pointMerge, rr1, rr2);
+
+            //private void SetTextValueMergeMax(int mwl, int mwr, int mhu, int mhd, Point position, int rr1, int rr2)
+            //{
+            //    txtMergeMWL.Text = mwl.ToString();
+            //    txtMergeMWR.Text = mwr.ToString();
+            //    txtMergeMHU.Text = mhu.ToString();
+            //    txtMergeMHD.Text = mhd.ToString();
+            //    txtMergeW.Text = (mwl + mwr).ToString();
+            //    txtMergeH.Text = (mhu + mhd).ToString();
+            //    txtMergePX.Text = position.X.ToString();
+            //    txtMergePY.Text = position.Y.ToString();
+            //    txtMergeR1.Text = rr1.ToString();
+            //    txtMergeR2.Text = rr2.ToString();
+            //}
+
+            int[] data = { FinalSizeW, FinalSizeH, MaxiumSizeWidthLeft, MaxiumSizeHeightUp };
+
+            ItemMerged itemMerged = new ItemMerged(data, mergeEL);
+
+            return itemMerged;
         }
     }
 }
