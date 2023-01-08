@@ -110,6 +110,11 @@
             this.label39 = new System.Windows.Forms.Label();
             this.label40 = new System.Windows.Forms.Label();
             this.filenameAvatar = new System.Windows.Forms.Label();
+            this.panel5 = new System.Windows.Forms.Panel();
+            this.btnExportMasive = new System.Windows.Forms.Button();
+            this.boxPathMasiveFiles = new System.Windows.Forms.TextBox();
+            this.label41 = new System.Windows.Forms.Label();
+            this.tareaLog = new System.Windows.Forms.TextBox();
             this.pProcess1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picturePositionedSecond)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picturePositionedFirst)).BeginInit();
@@ -120,6 +125,7 @@
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
+            this.panel5.SuspendLayout();
             this.SuspendLayout();
             // 
             // pProcess1
@@ -318,6 +324,7 @@
             // 
             // txtPathFile
             // 
+            this.txtPathFile.Enabled = false;
             this.txtPathFile.Location = new System.Drawing.Point(14, 80);
             this.txtPathFile.Name = "txtPathFile";
             this.txtPathFile.Size = new System.Drawing.Size(116, 20);
@@ -942,12 +949,63 @@
             this.filenameAvatar.Size = new System.Drawing.Size(0, 13);
             this.filenameAvatar.TabIndex = 23;
             // 
+            // panel5
+            // 
+            this.panel5.BackColor = System.Drawing.Color.White;
+            this.panel5.Controls.Add(this.btnExportMasive);
+            this.panel5.Controls.Add(this.boxPathMasiveFiles);
+            this.panel5.Controls.Add(this.label41);
+            this.panel5.Location = new System.Drawing.Point(31, 643);
+            this.panel5.Name = "panel5";
+            this.panel5.Size = new System.Drawing.Size(522, 66);
+            this.panel5.TabIndex = 18;
+            // 
+            // btnExportMasive
+            // 
+            this.btnExportMasive.Location = new System.Drawing.Point(395, 29);
+            this.btnExportMasive.Name = "btnExportMasive";
+            this.btnExportMasive.Size = new System.Drawing.Size(113, 23);
+            this.btnExportMasive.TabIndex = 24;
+            this.btnExportMasive.Text = "Export All";
+            this.btnExportMasive.UseVisualStyleBackColor = true;
+            this.btnExportMasive.Click += new System.EventHandler(this.btnExportMasive_Click);
+            // 
+            // boxPathMasiveFiles
+            // 
+            this.boxPathMasiveFiles.Location = new System.Drawing.Point(14, 29);
+            this.boxPathMasiveFiles.Name = "boxPathMasiveFiles";
+            this.boxPathMasiveFiles.Size = new System.Drawing.Size(375, 20);
+            this.boxPathMasiveFiles.TabIndex = 17;
+            // 
+            // label41
+            // 
+            this.label41.AutoSize = true;
+            this.label41.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label41.ForeColor = System.Drawing.SystemColors.AppWorkspace;
+            this.label41.Location = new System.Drawing.Point(11, 11);
+            this.label41.Name = "label41";
+            this.label41.Size = new System.Drawing.Size(32, 15);
+            this.label41.TabIndex = 16;
+            this.label41.Text = "Path";
+            // 
+            // tareaLog
+            // 
+            this.tareaLog.Location = new System.Drawing.Point(572, 643);
+            this.tareaLog.Multiline = true;
+            this.tareaLog.Name = "tareaLog";
+            this.tareaLog.ReadOnly = true;
+            this.tareaLog.Size = new System.Drawing.Size(443, 63);
+            this.tareaLog.TabIndex = 24;
+            this.tareaLog.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(239)))), ((int)(((byte)(242)))));
-            this.ClientSize = new System.Drawing.Size(1050, 746);
+            this.ClientSize = new System.Drawing.Size(1050, 718);
+            this.Controls.Add(this.tareaLog);
+            this.Controls.Add(this.panel5);
             this.Controls.Add(this.filenameAvatar);
             this.Controls.Add(this.label40);
             this.Controls.Add(this.label39);
@@ -989,6 +1047,8 @@
             this.panel3.PerformLayout();
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
+            this.panel5.ResumeLayout(false);
+            this.panel5.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1077,6 +1137,11 @@
         private System.Windows.Forms.Label label39;
         private System.Windows.Forms.Label label40;
         private System.Windows.Forms.Label filenameAvatar;
+        private System.Windows.Forms.Panel panel5;
+        private System.Windows.Forms.Button btnExportMasive;
+        private System.Windows.Forms.TextBox boxPathMasiveFiles;
+        private System.Windows.Forms.Label label41;
+        private System.Windows.Forms.TextBox tareaLog;
     }
 }
 

@@ -9,6 +9,8 @@ using EntityBusiness;
 using Newtonsoft;
 using System.Text;
 using System.Drawing.Imaging;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace FrogGraphicEngine
 {
@@ -458,9 +460,7 @@ namespace FrogGraphicEngine
             // size of merge
             int w = WL + WR;
             int h = HU + HD;
-
-            /// set text with values of merge generated!
-            /// rr generate
+            
             int rr1 = importedImageNormal.RiderOffset.Item1 + (WL + importedImageNormal.Pivot.Item1);
             int rr2 = importedImageNormal.RiderOffset.Item2 + (HU + importedImageNormal.Pivot.Item2);
 
@@ -470,27 +470,200 @@ namespace FrogGraphicEngine
             int MaxiumSizeWidthLeft = WL;
             int MaxiumSizeHeightUp = HU;
 
-            // SetTextValueMergeMax(WL, WR, HU, HD, pointMerge, rr1, rr2);
-
-            //private void SetTextValueMergeMax(int mwl, int mwr, int mhu, int mhd, Point position, int rr1, int rr2)
-            //{
-            //    txtMergeMWL.Text = mwl.ToString();
-            //    txtMergeMWR.Text = mwr.ToString();
-            //    txtMergeMHU.Text = mhu.ToString();
-            //    txtMergeMHD.Text = mhd.ToString();
-            //    txtMergeW.Text = (mwl + mwr).ToString();
-            //    txtMergeH.Text = (mhu + mhd).ToString();
-            //    txtMergePX.Text = position.X.ToString();
-            //    txtMergePY.Text = position.Y.ToString();
-            //    txtMergeR1.Text = rr1.ToString();
-            //    txtMergeR2.Text = rr2.ToString();
-            //}
-
             int[] data = { FinalSizeW, FinalSizeH, MaxiumSizeWidthLeft, MaxiumSizeHeightUp };
 
             ItemMerged itemMerged = new ItemMerged(data, mergeEL);
 
             return itemMerged;
+        }
+
+        private async void btnExportMasive_Click(object sender, EventArgs e)
+        {
+
+
+            string[] files = Directory.GetFiles(boxPathMasiveFiles.Text);
+
+            List<Avatar> avatars = new List<Avatar>();
+
+            List<List<ItemMerged>> items = new List<List<ItemMerged>>();
+            List<string> filenames = new List<string>();
+
+            foreach (string file in files)
+            {
+                string filename = Path.GetFileName(file).ToLower();
+                string filenameWithOutExtension = filename.Replace(".img", "");
+                string filenameLWithOutExtension = filename + "l";
+                string filenameL = filename + ".img";
+                string dirNormal = Path.Combine(boxPathMasiveFiles.Text, filename);
+                string dirL = Path.Combine(boxPathMasiveFiles.Text, filenameL);
+                
+
+                try
+                {
+                    if (!filenameWithOutExtension.EndsWith("l") && filename.EndsWith(".img"))
+                    {
+                        Console.WriteLine(filename);
+                        tareaLog.Text = "Leyendo: " + filename + "\r\n" + tareaLog.Text;
+                        List<ItemMerged> itemMergeded = await guessItemMergedList(dirNormal, dirL);
+                        filenames.Add(filenameWithOutExtension);
+                        items.Add(itemMergeded);
+                        
+                    }
+                }
+                catch (System.ArgumentException ex)
+                {
+                    tareaLog.Text += "Error para el archivo: " + filename + "\n";
+                    Console.WriteLine(ex.Message);
+                }
+            }
+
+            List<Avatar> listAvatars = new List<Avatar>();
+
+            string baseDir = AppDomain.CurrentDomain.BaseDirectory + "Output";
+
+            for (int i = 0; i < items.Count; i++)
+            {
+                List<ItemMerged> item = items[i];
+                string filename = filenames[i];
+                List<int[]> animation = await this.getAnimation(item);
+
+                Bitmap imageFinal = this.generateImageMerged(item);
+                string startupPath = System.IO.Directory.GetCurrentDirectory();
+
+                
+
+                imageFinal.Save(System.IO.Path.Combine(baseDir, filename + ".png"), ImageFormat.Png);
+
+                Avatar avatar = new Avatar(filename);
+                avatar.animation = animation.ToArray();
+
+                listAvatars.Add(avatar);
+            }
+
+            File.WriteAllText(System.IO.Path.Combine(baseDir, "avatars.json"), Newtonsoft.Json.JsonConvert.SerializeObject(listAvatars));
+        }
+
+        private async Task<List<ItemMerged>> guessItemMergedList(string path, string pathL)
+        {
+            List<ItemMerged> itemMergeded = new List<ItemMerged>();
+            await Task.Run(async () =>
+            {
+                List<ImportedImage> importedImagesNormal = IMGCracker.ExportIMGData(path);
+                List<ImportedImage> importedImagesL = importedImagesNormal;
+
+                if (VerifyImageL(pathL))
+                {
+                    importedImagesL = IMGCracker.ExportIMGData(pathL);
+                }
+                else
+                {
+                    importedImagesL = IMGCracker.ExportIMGData(path);
+                }
+                itemMergeded = await generateItemsMerged(importedImagesNormal, importedImagesL);
+            });
+            return itemMergeded;
+        }
+        
+        private async Task<List<ItemMerged>> generateItemsMerged(List<ImportedImage> imageNormal, List<ImportedImage> imageL)
+        {
+            int limit = imageNormal.Count;
+
+            List<ItemMerged> items = new List<ItemMerged>();
+
+            await Task.Run(() =>
+            {
+                
+
+                for (int i = 0; i < limit; i++)
+                {
+                    int index = i;
+
+                    ImportedImage importedImageNormal = imageNormal[index];
+
+                    ItemMerged itemMerged;
+
+                    if (index <= (imageL.Count - 1))
+                    {
+                        ImportedImage importedImageL = imageL[index];
+                        itemMerged = exportImageMerged(importedImageNormal, importedImageL);
+
+                    }
+                    else
+                    {
+                        itemMerged = exportImageMerged(importedImageNormal, importedImageNormal);
+                    }
+
+                    items.Add(itemMerged);
+                }
+            });
+
+            return items;
+        }
+
+        public async Task<List<int[]>> getAnimation(List<ItemMerged> items)
+        {
+            List<int[]> animation = new List<int[]>();
+
+            await Task.Run(() =>
+            {
+                int maxW = 0;
+                int maxH = 0;
+
+                foreach (ItemMerged item in items)
+                {
+                    animation.Add(item.data);
+                    maxW += item.data[0] + 1;
+                    maxH = item.data[1] > maxH ? item.data[1] : maxH;
+                }
+            });
+            return animation;
+        }
+
+        public Bitmap generateImageMerged(List<ItemMerged> items)
+        {
+
+            int maxw = this.getMaxWithItemsMerged(items);
+            int maxh = this.getMaxHeightItemsMerged(items);
+
+            Bitmap finalImage = new Bitmap(maxw, maxh);
+
+            int pointerW = 0;
+
+            foreach (ItemMerged item in items)
+            {
+                Graphics g = Graphics.FromImage(finalImage);
+                g.DrawImage(item.merged.Image, new Point(pointerW, 0));
+                pointerW += item.merged.Image.Width + 1;
+            }
+
+            return finalImage;
+        }
+
+        public int getMaxWithItemsMerged(List<ItemMerged> items)
+        {
+            int result = 0;
+            foreach(ItemMerged item in items)
+            {
+                result += item.data[0] + 1;
+            }
+
+            return result;
+        }
+
+        public int getMaxHeightItemsMerged(List<ItemMerged> items)
+        {
+            int result = 0;
+            foreach (ItemMerged item in items)
+            {
+                result = item.data[1] > result ? item.data[1] : result;
+            }
+
+            return result;
+        }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
