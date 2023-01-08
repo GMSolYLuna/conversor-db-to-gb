@@ -13,8 +13,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EntityLayer", "EntityLayer\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EntityBusiness", "EntityBusiness\EntityBusiness.csproj", "{91F72F2F-2AAA-4FEE-807C-231F390823F8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Presentation", "Presentation\Presentation.csproj", "{7C147650-4E22-4272-9811-A36D60844E5F}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -40,9 +38,6 @@ Global
 		{91F72F2F-2AAA-4FEE-807C-231F390823F8}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{91F72F2F-2AAA-4FEE-807C-231F390823F8}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{91F72F2F-2AAA-4FEE-807C-231F390823F8}.Release|Any CPU.Build.0 = Release|Any CPU
-		{7C147650-4E22-4272-9811-A36D60844E5F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{7C147650-4E22-4272-9811-A36D60844E5F}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{7C147650-4E22-4272-9811-A36D60844E5F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

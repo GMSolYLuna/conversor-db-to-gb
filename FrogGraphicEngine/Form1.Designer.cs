@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             this.pProcess1 = new System.Windows.Forms.Panel();
             this.picturePositionedSecond = new System.Windows.Forms.PictureBox();
             this.picturePositionedFirst = new System.Windows.Forms.PictureBox();
@@ -43,11 +44,10 @@
             this.pictureMerge = new System.Windows.Forms.PictureBox();
             this.pX3 = new System.Windows.Forms.Panel();
             this.pY3 = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
-            this.panel1 = new System.Windows.Forms.Panel();
+            this.panelMain = new System.Windows.Forms.Panel();
             this.txtPathFile = new System.Windows.Forms.TextBox();
             this.label35 = new System.Windows.Forms.Label();
             this.btnImportIMG = new System.Windows.Forms.Button();
@@ -110,22 +110,31 @@
             this.label39 = new System.Windows.Forms.Label();
             this.label40 = new System.Windows.Forms.Label();
             this.filenameAvatar = new System.Windows.Forms.Label();
-            this.panel5 = new System.Windows.Forms.Panel();
+            this.panelMasive1 = new System.Windows.Forms.Panel();
             this.btnExportMasive = new System.Windows.Forms.Button();
             this.boxPathMasiveFiles = new System.Windows.Forms.TextBox();
             this.label41 = new System.Windows.Forms.Label();
             this.tareaLog = new System.Windows.Forms.TextBox();
+            this.label42 = new System.Windows.Forms.Label();
+            this.panelMasiv2 = new System.Windows.Forms.Panel();
+            this.label43 = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
+            this.checkBoxIgnoreEffect = new System.Windows.Forms.CheckBox();
+            this.checkBoxSaveOnFolderMasive = new System.Windows.Forms.CheckBox();
+            this.txtFoldernameMasive = new System.Windows.Forms.TextBox();
+            this.checkBoxGenerateFolderBasedOnPath = new System.Windows.Forms.CheckBox();
             this.pProcess1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picturePositionedSecond)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picturePositionedFirst)).BeginInit();
             this.pProcess2.SuspendLayout();
             this.pProcess3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureMerge)).BeginInit();
-            this.panel1.SuspendLayout();
+            this.panelMain.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
-            this.panel5.SuspendLayout();
+            this.panelMasive1.SuspendLayout();
+            this.panelMasiv2.SuspendLayout();
             this.SuspendLayout();
             // 
             // pProcess1
@@ -135,7 +144,7 @@
             this.pProcess1.Controls.Add(this.picturePositionedFirst);
             this.pProcess1.Controls.Add(this.pY1);
             this.pProcess1.Controls.Add(this.pX1);
-            this.pProcess1.Location = new System.Drawing.Point(31, 61);
+            this.pProcess1.Location = new System.Drawing.Point(31, 41);
             this.pProcess1.Name = "pProcess1";
             this.pProcess1.Size = new System.Drawing.Size(315, 312);
             this.pProcess1.TabIndex = 1;
@@ -183,7 +192,7 @@
             this.pProcess2.Controls.Add(this.pFigureMerge);
             this.pProcess2.Controls.Add(this.pX2);
             this.pProcess2.Controls.Add(this.pY2);
-            this.pProcess2.Location = new System.Drawing.Point(366, 61);
+            this.pProcess2.Location = new System.Drawing.Point(366, 41);
             this.pProcess2.Name = "pProcess2";
             this.pProcess2.Size = new System.Drawing.Size(315, 312);
             this.pProcess2.TabIndex = 2;
@@ -238,7 +247,7 @@
             this.pProcess3.Controls.Add(this.pictureMerge);
             this.pProcess3.Controls.Add(this.pX3);
             this.pProcess3.Controls.Add(this.pY3);
-            this.pProcess3.Location = new System.Drawing.Point(700, 61);
+            this.pProcess3.Location = new System.Drawing.Point(700, 41);
             this.pProcess3.Name = "pProcess3";
             this.pProcess3.Size = new System.Drawing.Size(315, 312);
             this.pProcess3.TabIndex = 3;
@@ -270,21 +279,11 @@
             this.pY3.Size = new System.Drawing.Size(10, 223);
             this.pY3.TabIndex = 2;
             // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Calibri", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(25, 12);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(98, 33);
-            this.label1.TabIndex = 4;
-            this.label1.Text = "Process";
-            // 
             // label2
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(697, 43);
+            this.label2.Location = new System.Drawing.Point(697, 23);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(41, 15);
             this.label2.TabIndex = 5;
@@ -294,7 +293,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(363, 43);
+            this.label3.Location = new System.Drawing.Point(363, 23);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(41, 15);
             this.label3.TabIndex = 6;
@@ -304,23 +303,23 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(28, 45);
+            this.label4.Location = new System.Drawing.Point(28, 25);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(65, 15);
             this.label4.TabIndex = 7;
             this.label4.Text = "Positioned";
             // 
-            // panel1
+            // panelMain
             // 
-            this.panel1.BackColor = System.Drawing.Color.White;
-            this.panel1.Controls.Add(this.txtPathFile);
-            this.panel1.Controls.Add(this.label35);
-            this.panel1.Controls.Add(this.btnImportIMG);
-            this.panel1.Controls.Add(this.label5);
-            this.panel1.Location = new System.Drawing.Point(31, 422);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(148, 115);
-            this.panel1.TabIndex = 9;
+            this.panelMain.BackColor = System.Drawing.Color.White;
+            this.panelMain.Controls.Add(this.txtPathFile);
+            this.panelMain.Controls.Add(this.label35);
+            this.panelMain.Controls.Add(this.btnImportIMG);
+            this.panelMain.Controls.Add(this.label5);
+            this.panelMain.Location = new System.Drawing.Point(31, 404);
+            this.panelMain.Name = "panelMain";
+            this.panelMain.Size = new System.Drawing.Size(148, 115);
+            this.panelMain.TabIndex = 9;
             // 
             // txtPathFile
             // 
@@ -367,7 +366,7 @@
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(28, 404);
+            this.label6.Location = new System.Drawing.Point(28, 384);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(44, 15);
             this.label6.TabIndex = 11;
@@ -377,7 +376,7 @@
             // 
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(363, 404);
+            this.label9.Location = new System.Drawing.Point(363, 384);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(57, 15);
             this.label9.TabIndex = 12;
@@ -404,7 +403,7 @@
             this.panel2.Controls.Add(this.txtGraphicFW);
             this.panel2.Controls.Add(this.label12);
             this.panel2.Controls.Add(this.label11);
-            this.panel2.Location = new System.Drawing.Point(366, 422);
+            this.panel2.Location = new System.Drawing.Point(366, 404);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(225, 204);
             this.panel2.TabIndex = 13;
@@ -603,7 +602,7 @@
             this.panel3.Controls.Add(this.label15);
             this.panel3.Controls.Add(this.label14);
             this.panel3.Controls.Add(this.label13);
-            this.panel3.Location = new System.Drawing.Point(618, 422);
+            this.panel3.Location = new System.Drawing.Point(618, 404);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(397, 204);
             this.panel3.TabIndex = 15;
@@ -836,7 +835,7 @@
             // 
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(615, 404);
+            this.label10.Location = new System.Drawing.Point(615, 384);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(41, 15);
             this.label10.TabIndex = 14;
@@ -846,7 +845,7 @@
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(192, 404);
+            this.label7.Location = new System.Drawing.Point(192, 384);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(47, 15);
             this.label7.TabIndex = 16;
@@ -857,7 +856,7 @@
             this.panel4.BackColor = System.Drawing.Color.White;
             this.panel4.Controls.Add(this.lstFrames);
             this.panel4.Controls.Add(this.label8);
-            this.panel4.Location = new System.Drawing.Point(195, 422);
+            this.panel4.Location = new System.Drawing.Point(195, 404);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(148, 204);
             this.panel4.TabIndex = 16;
@@ -884,7 +883,7 @@
             // 
             // btnExportImported
             // 
-            this.btnExportImported.Location = new System.Drawing.Point(31, 548);
+            this.btnExportImported.Location = new System.Drawing.Point(31, 530);
             this.btnExportImported.Name = "btnExportImported";
             this.btnExportImported.Size = new System.Drawing.Size(148, 23);
             this.btnExportImported.TabIndex = 17;
@@ -895,7 +894,7 @@
             // label36
             // 
             this.label36.AutoSize = true;
-            this.label36.Location = new System.Drawing.Point(39, 556);
+            this.label36.Location = new System.Drawing.Point(39, 538);
             this.label36.Name = "label36";
             this.label36.Size = new System.Drawing.Size(0, 13);
             this.label36.TabIndex = 18;
@@ -904,7 +903,7 @@
             // 
             this.label37.AutoSize = true;
             this.label37.ForeColor = System.Drawing.Color.Red;
-            this.label37.Location = new System.Drawing.Point(1021, 207);
+            this.label37.Location = new System.Drawing.Point(1021, 187);
             this.label37.Name = "label37";
             this.label37.Size = new System.Drawing.Size(18, 13);
             this.label37.TabIndex = 19;
@@ -915,7 +914,7 @@
             // 
             this.label38.AutoSize = true;
             this.label38.ForeColor = System.Drawing.Color.Red;
-            this.label38.Location = new System.Drawing.Point(682, 207);
+            this.label38.Location = new System.Drawing.Point(682, 187);
             this.label38.Name = "label38";
             this.label38.Size = new System.Drawing.Size(15, 13);
             this.label38.TabIndex = 20;
@@ -925,7 +924,7 @@
             // 
             this.label39.AutoSize = true;
             this.label39.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
-            this.label39.Location = new System.Drawing.Point(851, 376);
+            this.label39.Location = new System.Drawing.Point(851, 356);
             this.label39.Name = "label39";
             this.label39.Size = new System.Drawing.Size(15, 13);
             this.label39.TabIndex = 21;
@@ -935,7 +934,7 @@
             // 
             this.label40.AutoSize = true;
             this.label40.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
-            this.label40.Location = new System.Drawing.Point(851, 43);
+            this.label40.Location = new System.Drawing.Point(851, 23);
             this.label40.Name = "label40";
             this.label40.Size = new System.Drawing.Size(18, 13);
             this.label40.TabIndex = 22;
@@ -949,22 +948,22 @@
             this.filenameAvatar.Size = new System.Drawing.Size(0, 13);
             this.filenameAvatar.TabIndex = 23;
             // 
-            // panel5
+            // panelMasive1
             // 
-            this.panel5.BackColor = System.Drawing.Color.White;
-            this.panel5.Controls.Add(this.btnExportMasive);
-            this.panel5.Controls.Add(this.boxPathMasiveFiles);
-            this.panel5.Controls.Add(this.label41);
-            this.panel5.Location = new System.Drawing.Point(31, 643);
-            this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(522, 66);
-            this.panel5.TabIndex = 18;
+            this.panelMasive1.BackColor = System.Drawing.Color.White;
+            this.panelMasive1.Controls.Add(this.btnExportMasive);
+            this.panelMasive1.Controls.Add(this.boxPathMasiveFiles);
+            this.panelMasive1.Controls.Add(this.label41);
+            this.panelMasive1.Location = new System.Drawing.Point(31, 605);
+            this.panelMasive1.Name = "panelMasive1";
+            this.panelMasive1.Size = new System.Drawing.Size(148, 86);
+            this.panelMasive1.TabIndex = 18;
             // 
             // btnExportMasive
             // 
-            this.btnExportMasive.Location = new System.Drawing.Point(395, 29);
+            this.btnExportMasive.Location = new System.Drawing.Point(14, 56);
             this.btnExportMasive.Name = "btnExportMasive";
-            this.btnExportMasive.Size = new System.Drawing.Size(113, 23);
+            this.btnExportMasive.Size = new System.Drawing.Size(102, 23);
             this.btnExportMasive.TabIndex = 24;
             this.btnExportMasive.Text = "Export All";
             this.btnExportMasive.UseVisualStyleBackColor = true;
@@ -974,7 +973,7 @@
             // 
             this.boxPathMasiveFiles.Location = new System.Drawing.Point(14, 29);
             this.boxPathMasiveFiles.Name = "boxPathMasiveFiles";
-            this.boxPathMasiveFiles.Size = new System.Drawing.Size(375, 20);
+            this.boxPathMasiveFiles.Size = new System.Drawing.Size(102, 20);
             this.boxPathMasiveFiles.TabIndex = 17;
             // 
             // label41
@@ -990,22 +989,111 @@
             // 
             // tareaLog
             // 
-            this.tareaLog.Location = new System.Drawing.Point(572, 643);
+            this.tareaLog.Location = new System.Drawing.Point(857, 616);
             this.tareaLog.Multiline = true;
             this.tareaLog.Name = "tareaLog";
             this.tareaLog.ReadOnly = true;
-            this.tareaLog.Size = new System.Drawing.Size(443, 63);
+            this.tareaLog.Size = new System.Drawing.Size(158, 75);
             this.tareaLog.TabIndex = 24;
             this.tareaLog.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+            // 
+            // label42
+            // 
+            this.label42.AutoSize = true;
+            this.label42.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label42.Location = new System.Drawing.Point(30, 584);
+            this.label42.Name = "label42";
+            this.label42.Size = new System.Drawing.Size(47, 15);
+            this.label42.TabIndex = 25;
+            this.label42.Text = "Masive";
+            this.label42.Click += new System.EventHandler(this.label42_Click);
+            // 
+            // panelMasiv2
+            // 
+            this.panelMasiv2.BackColor = System.Drawing.Color.White;
+            this.panelMasiv2.Controls.Add(this.checkBoxGenerateFolderBasedOnPath);
+            this.panelMasiv2.Controls.Add(this.txtFoldernameMasive);
+            this.panelMasiv2.Controls.Add(this.checkBoxSaveOnFolderMasive);
+            this.panelMasiv2.Controls.Add(this.checkBoxIgnoreEffect);
+            this.panelMasiv2.Controls.Add(this.label1);
+            this.panelMasiv2.Controls.Add(this.label43);
+            this.panelMasiv2.Location = new System.Drawing.Point(194, 616);
+            this.panelMasiv2.Name = "panelMasiv2";
+            this.panelMasiv2.Size = new System.Drawing.Size(657, 75);
+            this.panelMasiv2.TabIndex = 25;
+            // 
+            // label43
+            // 
+            this.label43.AutoSize = true;
+            this.label43.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label43.ForeColor = System.Drawing.SystemColors.AppWorkspace;
+            this.label43.Location = new System.Drawing.Point(11, 11);
+            this.label43.Name = "label43";
+            this.label43.Size = new System.Drawing.Size(75, 15);
+            this.label43.TabIndex = 16;
+            this.label43.Text = "Ignore Effect";
+            this.label43.Click += new System.EventHandler(this.label43_Click);
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.ForeColor = System.Drawing.SystemColors.AppWorkspace;
+            this.label1.Location = new System.Drawing.Point(135, 11);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(85, 15);
+            this.label1.TabIndex = 17;
+            this.label1.Text = "Save on folder";
+            // 
+            // checkBoxIgnoreEffect
+            // 
+            this.checkBoxIgnoreEffect.AutoSize = true;
+            this.checkBoxIgnoreEffect.Checked = true;
+            this.checkBoxIgnoreEffect.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.checkBoxIgnoreEffect.Location = new System.Drawing.Point(15, 31);
+            this.checkBoxIgnoreEffect.Name = "checkBoxIgnoreEffect";
+            this.checkBoxIgnoreEffect.Size = new System.Drawing.Size(62, 17);
+            this.checkBoxIgnoreEffect.TabIndex = 18;
+            this.checkBoxIgnoreEffect.Text = "Ignored";
+            this.checkBoxIgnoreEffect.UseVisualStyleBackColor = true;
+            // 
+            // checkBoxSaveOnFolderMasive
+            // 
+            this.checkBoxSaveOnFolderMasive.AutoSize = true;
+            this.checkBoxSaveOnFolderMasive.Location = new System.Drawing.Point(138, 31);
+            this.checkBoxSaveOnFolderMasive.Name = "checkBoxSaveOnFolderMasive";
+            this.checkBoxSaveOnFolderMasive.Size = new System.Drawing.Size(57, 17);
+            this.checkBoxSaveOnFolderMasive.TabIndex = 19;
+            this.checkBoxSaveOnFolderMasive.Text = "Saved";
+            this.checkBoxSaveOnFolderMasive.UseVisualStyleBackColor = true;
+            // 
+            // txtFoldernameMasive
+            // 
+            this.txtFoldernameMasive.Location = new System.Drawing.Point(198, 29);
+            this.txtFoldernameMasive.Name = "txtFoldernameMasive";
+            this.txtFoldernameMasive.Size = new System.Drawing.Size(116, 20);
+            this.txtFoldernameMasive.TabIndex = 18;
+            // 
+            // checkBoxGenerateFolderBasedOnPath
+            // 
+            this.checkBoxGenerateFolderBasedOnPath.AutoSize = true;
+            this.checkBoxGenerateFolderBasedOnPath.Location = new System.Drawing.Point(138, 49);
+            this.checkBoxGenerateFolderBasedOnPath.Name = "checkBoxGenerateFolderBasedOnPath";
+            this.checkBoxGenerateFolderBasedOnPath.Size = new System.Drawing.Size(170, 17);
+            this.checkBoxGenerateFolderBasedOnPath.TabIndex = 20;
+            this.checkBoxGenerateFolderBasedOnPath.Text = "Generate folder based on path";
+            this.checkBoxGenerateFolderBasedOnPath.UseVisualStyleBackColor = true;
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(239)))), ((int)(((byte)(242)))));
-            this.ClientSize = new System.Drawing.Size(1050, 718);
+            this.ClientSize = new System.Drawing.Size(1050, 701);
+            this.Controls.Add(this.panelMasiv2);
+            this.Controls.Add(this.label42);
             this.Controls.Add(this.tareaLog);
-            this.Controls.Add(this.panel5);
+            this.Controls.Add(this.panelMasive1);
             this.Controls.Add(this.filenameAvatar);
             this.Controls.Add(this.label40);
             this.Controls.Add(this.label39);
@@ -1020,15 +1108,15 @@
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.label9);
             this.Controls.Add(this.label6);
-            this.Controls.Add(this.panel1);
+            this.Controls.Add(this.panelMain);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
-            this.Controls.Add(this.label1);
             this.Controls.Add(this.pProcess3);
             this.Controls.Add(this.pProcess2);
             this.Controls.Add(this.pProcess1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "Form1";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Graphic Avatar Conversor - Developed By lnferno";
@@ -1039,16 +1127,18 @@
             this.pProcess2.ResumeLayout(false);
             this.pProcess3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureMerge)).EndInit();
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
+            this.panelMain.ResumeLayout(false);
+            this.panelMain.PerformLayout();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
-            this.panel5.ResumeLayout(false);
-            this.panel5.PerformLayout();
+            this.panelMasive1.ResumeLayout(false);
+            this.panelMasive1.PerformLayout();
+            this.panelMasiv2.ResumeLayout(false);
+            this.panelMasiv2.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1064,7 +1154,6 @@
         private System.Windows.Forms.Panel pX1;
         private System.Windows.Forms.Panel pX2;
         private System.Windows.Forms.Panel pX3;
-        private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label4;
@@ -1074,7 +1163,7 @@
         private System.Windows.Forms.Panel pFigureSecond;
         private System.Windows.Forms.Panel pFigureFirst;
         private System.Windows.Forms.PictureBox pictureMerge;
-        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Panel panelMain;
         private System.Windows.Forms.Button btnImportIMG;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label6;
@@ -1137,11 +1226,19 @@
         private System.Windows.Forms.Label label39;
         private System.Windows.Forms.Label label40;
         private System.Windows.Forms.Label filenameAvatar;
-        private System.Windows.Forms.Panel panel5;
+        private System.Windows.Forms.Panel panelMasive1;
         private System.Windows.Forms.Button btnExportMasive;
         private System.Windows.Forms.TextBox boxPathMasiveFiles;
         private System.Windows.Forms.Label label41;
         private System.Windows.Forms.TextBox tareaLog;
+        private System.Windows.Forms.Label label42;
+        private System.Windows.Forms.Panel panelMasiv2;
+        private System.Windows.Forms.Label label43;
+        private System.Windows.Forms.TextBox txtFoldernameMasive;
+        private System.Windows.Forms.CheckBox checkBoxSaveOnFolderMasive;
+        private System.Windows.Forms.CheckBox checkBoxIgnoreEffect;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.CheckBox checkBoxGenerateFolderBasedOnPath;
     }
 }
 

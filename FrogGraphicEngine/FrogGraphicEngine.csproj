@@ -111,6 +111,12 @@
     <Compile Include="ItemMerged.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="utils\FileManager.cs" />
+    <Compile Include="utils\GenerateImage.cs" />
+    <Compile Include="utils\GetAnimation.cs" />
+    <Compile Include="utils\GetMaxHeight.cs" />
+    <Compile Include="utils\GetMaxWidth.cs" />
+    <Compile Include="utils\MergeImgs.cs" />
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
@@ -138,9 +144,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\logo_frog.png" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json.Bson">

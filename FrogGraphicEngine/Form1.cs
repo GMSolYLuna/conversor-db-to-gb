@@ -479,7 +479,7 @@ namespace FrogGraphicEngine
 
         private async void btnExportMasive_Click(object sender, EventArgs e)
         {
-
+            this.locked();
 
             string[] files = Directory.GetFiles(boxPathMasiveFiles.Text);
 
@@ -500,15 +500,23 @@ namespace FrogGraphicEngine
 
                 try
                 {
-                    if (!filenameWithOutExtension.EndsWith("l") && filename.EndsWith(".img"))
+                    if (!filename.EndsWith(".img"))
                     {
-                        Console.WriteLine(filename);
-                        tareaLog.Text = "Leyendo: " + filename + "\r\n" + tareaLog.Text;
-                        List<ItemMerged> itemMergeded = await guessItemMergedList(dirNormal, dirL);
-                        filenames.Add(filenameWithOutExtension);
-                        items.Add(itemMergeded);
-                        
+                        continue;
                     }
+
+                    if(checkBoxIgnoreEffect.Checked && filenameWithOutExtension.EndsWith("l"))
+                    {
+                        continue;
+                    }
+
+                    Console.WriteLine(filename);
+                    tareaLog.Text = "Leyendo: " + filename + "\r\n" + tareaLog.Text;
+                    List<ItemMerged> itemMergeded = await guessItemMergedList(dirNormal, dirL);
+                    filenames.Add(filenameWithOutExtension);
+                    items.Add(itemMergeded);
+
+
                 }
                 catch (System.ArgumentException ex)
                 {
@@ -519,7 +527,33 @@ namespace FrogGraphicEngine
 
             List<Avatar> listAvatars = new List<Avatar>();
 
-            string baseDir = AppDomain.CurrentDomain.BaseDirectory + "Output";
+            string baseDir = AppDomain.CurrentDomain.BaseDirectory + (checkBoxSaveOnFolderMasive.Checked ? txtFoldernameMasive.Text : "Output");
+
+            if (checkBoxGenerateFolderBasedOnPath.Checked && boxPathMasiveFiles.Text.Length > 0)
+            {
+
+
+                string lastFolder = boxPathMasiveFiles.Text.Substring(boxPathMasiveFiles.Text.LastIndexOf("\\") + 1);
+                baseDir = AppDomain.CurrentDomain.BaseDirectory + lastFolder;
+            }
+
+            try
+            {
+                if (Directory.Exists(baseDir))
+                {
+
+                }
+                else
+                {
+                    DirectoryInfo folder = Directory.CreateDirectory(baseDir);
+                }
+            }catch(Exception ex)
+            {
+                Console.WriteLine("exist");
+            }
+
+
+            
 
             for (int i = 0; i < items.Count; i++)
             {
@@ -530,8 +564,6 @@ namespace FrogGraphicEngine
                 Bitmap imageFinal = this.generateImageMerged(item);
                 string startupPath = System.IO.Directory.GetCurrentDirectory();
 
-                
-
                 imageFinal.Save(System.IO.Path.Combine(baseDir, filename + ".png"), ImageFormat.Png);
 
                 Avatar avatar = new Avatar(filename);
@@ -540,7 +572,30 @@ namespace FrogGraphicEngine
                 listAvatars.Add(avatar);
             }
 
-            File.WriteAllText(System.IO.Path.Combine(baseDir, "avatars.json"), Newtonsoft.Json.JsonConvert.SerializeObject(listAvatars));
+
+            if(items.Count > 0)
+            {
+                File.WriteAllText(System.IO.Path.Combine(baseDir, "avatars.json"), Newtonsoft.Json.JsonConvert.SerializeObject(listAvatars));
+            }
+
+            this.unlocked();
+        }
+
+        private void unlocked()
+        {
+            this.MainLocked(true);
+        }
+
+        private void locked()
+        {
+            this.MainLocked(false);
+        }
+
+        private void MainLocked(Boolean val)
+        {
+            panelMain.Enabled = val;
+            panelMasiv2.Enabled = val;
+            panelMasiv2.Enabled = val;
         }
 
         private async Task<List<ItemMerged>> guessItemMergedList(string path, string pathL)
@@ -662,6 +717,16 @@ namespace FrogGraphicEngine
         }
 
         private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label42_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label43_Click(object sender, EventArgs e)
         {
 
         }
